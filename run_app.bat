@@ -11,6 +11,12 @@ echo                 Base de Conocimiento - ESPOCH
 echo =====================================================================
 echo.
 
+set "SHARED_VENV=%~dp0..\.resources\.venv"
+if exist "%SHARED_VENV%\Scripts\activate.bat" (
+    call "%SHARED_VENV%\Scripts\activate.bat"
+    goto :CONFIGURAR_APP
+)
+
 where python >nul 2>nul
 if errorlevel 1 (
     where py >nul 2>nul
@@ -59,6 +65,10 @@ if not exist ".venv\installed.flag" (
     echo instalado > ".venv\installed.flag"
 )
 
+:CONFIGURAR_APP
+set "APP_PYTHON=.venv\Scripts\python.exe"
+if exist "%SHARED_VENV%\Scripts\python.exe" set "APP_PYTHON=%SHARED_VENV%\Scripts\python.exe"
+
 if not exist ".env" (
     if exist ".env.example" (
         echo [*] Creando archivo .env desde plantilla...
@@ -88,7 +98,7 @@ echo  El navegador se abrira automaticamente. Presiona Ctrl+C para salir.
 echo =====================================================================
 echo.
 
-".venv\Scripts\python.exe" main.py
+"%APP_PYTHON%" main.py
 
 echo.
 echo [INFO] Servidor detenido.
